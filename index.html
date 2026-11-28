@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1024, initial-scale=1">
+  <title>Friday 27 November 2026: world news in one image</title>
+  <style>
+    :root{--paper:#F7F3EB;--ink:#161616;--hair:#C8C0B0;--navy:#0E1E32;--red:#7B292C;--gold:#EBC56C}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:1024px;height:1024px;background:var(--paper);color:var(--ink)}
+    body{font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.3}
+    h1,h2,p{margin:0}
+    .edition{width:1024px;height:1024px;padding:0 22px;overflow:hidden;position:relative}
+    .topline{height:22px;margin:0 -22px;padding:3px 22px;background:var(--navy);color:var(--paper);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.35px}
+    .topline .extent{color:var(--gold)}
+    h1{font-family:Georgia,'Times New Roman',serif;font-size:84px;line-height:1;letter-spacing:-0.02em;white-space:nowrap;height:87px;padding-top:2px;text-align:center;font-weight:700}
+    .dek{height:24px;line-height:22px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:16.5px;font-style:italic;font-weight:700;color:var(--red);white-space:nowrap}
+    .regions{height:23px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+    .region{font-size:11px;line-height:16px;font-weight:700;color:white;padding:0 6px;border-radius:2px;white-space:nowrap}
+    .numbers{height:33px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);display:grid;grid-template-columns:repeat(6,1fr);align-items:center}
+    .number{display:flex;align-items:center;justify-content:center;gap:7px;border-right:1px solid var(--hair);height:23px}
+    .number:last-child{border:0}
+    .number strong{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1;color:var(--navy)}
+    .number span{font-size:11px;line-height:13px;max-width:78px}
+    .timeline{height:19px;margin-top:4px;background:var(--navy);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:0 8px;font-size:11px;line-height:14px;white-space:nowrap}
+    .timeline b{color:var(--gold)}
+    .leads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:260px;margin-top:9px}
+    .story{min-width:0;position:relative;border-bottom:1px solid var(--hair)}
+    .picture{position:relative;overflow:hidden;background:var(--navy);height:96px}
+    .scene{display:block;width:100%;height:100%;object-fit:cover}
+    .serial{position:absolute; left:6px; top:6px; min-width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--navy); color:var(--paper); font-size:14px; line-height:18px; font-weight:700}
+    .callout{position:absolute;right:7px;bottom:6px;padding:0 5px;background:var(--navy);color:var(--paper);font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.5px;white-space:nowrap}
+    .lead .callout{font-size:35px}
+    .metadata{display:flex;align-items:center;justify-content:space-between;gap:2px;min-height:19px;padding-top:2px;font-size:11px;line-height:14px;font-weight:700;white-space:nowrap}
+    .state{border:1px solid var(--navy);color:var(--navy);padding:0 3px;font-size:12px;line-height:12px}
+    .state.CONFIRMED{border-radius:7px}
+    .state.REPORTED{border-style:dashed}
+    .story h2{font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.05;font-weight:700;letter-spacing:-.35px;margin:1px 0 4px}
+    .lead h2{height:55px}
+    .detail{font-size:13px;line-height:1.4;min-height:35px;margin-bottom:3px}
+    .why{font-size:13px;line-height:1.4}
+    .why b{display:block;color:var(--red);font-size:12px;line-height:12px;letter-spacing:.1px}
+    .source{font-size:11px;line-height:13px;color:#4B504D;margin-top:3px;white-space:nowrap}
+    .support{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:164px 164px;gap:10px 12px;margin-top:10px;height:338px}
+    .support .picture{height:58px}
+    .support .scene{object-position:50% 45%}
+    .support .serial{width:20px;min-width:20px;height:20px;left:4px;top:4px;font-size:12px;line-height:16px}
+    .support .callout{font-size:29px;right:5px;bottom:2px}
+    .support .callout.long{font-size:24px}
+    .support .metadata{min-height:17px;font-size:12px;line-height:12px;padding-top:2px}
+    .support h2{font-size:21px;line-height:1.08;letter-spacing:-.2px;height:46px;margin:1px 0 3px}
+    .support .why{font-size:12px;line-height:13.5px}
+    .support .why b{font-size:12px;line-height:11px;display:inline;margin-right:3px}
+    .support .source{font-size:12px;line-height:12px;margin-top:2px;position:absolute;bottom:3px;left:0}
+    .bottom{display:grid;grid-template-columns:1fr 202px;gap:14px;height:127px;margin-top:10px}
+    .section-label{height:18px;font-size:12px;line-height:16px;font-weight:800;color:var(--red);border-bottom:1px solid var(--hair);margin-bottom:3px;white-space:nowrap}
+    .briefs{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(7,15.5px);grid-auto-flow:column;gap:0 9px}
+    .brief{display:flex;align-items:baseline;gap:3px;white-space:nowrap;font-size:12px;line-height:15.5px;min-width:0}
+    .brief-number{font-size:12px;font-weight:700;color:#53564E;min-width:12px;text-align:right}
+    .brief-text{white-space:nowrap;letter-spacing:-.15px}
+    .brief-text b{font-weight:700}
+    .map{height:112px;width:202px;display:block;background:#E5EBE6}
+    .datecheck{display:flex;gap:8px;align-items:center;height:25px;border:1px solid var(--red);margin-top:7px;padding:2px 6px;font-size:11px;line-height:13px}
+    .datecheck b{font-size:11px;color:var(--red);white-space:nowrap}
+    .datecheck span{font-size:11px;line-height:13px}
+    .footer{display:flex;justify-content:space-between;align-items:center;height:18px;font-size:12px;line-height:13px;white-space:nowrap}
+    .footer b{font-weight:800;color:var(--navy)}
+    body.h1 .topline{height:20px}
+    body.h1 .dek{height:22px;line-height:21px}
+    body.h1 .brief{font-size:13px}
+    body.h1 .brief-text{letter-spacing:-.3px}
+    body.h1 .briefs{column-gap:8px}
+    body.h1 .bottom{height:133px}
+    body.h1 .brief-number{font-size:11px}
+    body.h1 .brief-source{font-size:11px;color:#4B504D;margin-left:3px;letter-spacing:-.15px}
+    body.h1 .support .metadata{font-size:11px}
+    body.h1 .leads{height:244px}
+    body.h1 .lead .picture{height:88px}
+    body.h1 .lead .metadata{min-height:17px}
+    body.h1 .lead h2{font-size:24px;line-height:1.08;height:52px;margin-bottom:3px}
+    body.h1 .detail{line-height:1.3;min-height:34px}
+    body.h1 .support{grid-template-rows:172px 172px;height:354px}
+    body.h1 .support h2{margin-bottom:1px}
+    body.h1 .support .why{font-size:13px;line-height:1.4}
+    body.h1 .why b{font-size:11px}
+    body.h1 .state{font-size:11px;line-height:13px}
+    body.h1 .support .source{font-size:11px;line-height:13px;bottom:1px;margin:0}
+    body.h1 .datecheck span{font-size:13px;line-height:1.4}
+    body.h1 .footer{font-size:11px}
+    /* A deliberately compact newspaper headline is not body-text leading. */
+    body.h3 h1{font-family:'Times New Roman',Georgia,serif;font-size:84px;letter-spacing:-.02em}
+    body.h3 .topline{height:18px;font-size:11px}
+    body.h3 .regions{height:19px}
+    body.h3 .timeline{height:17px}
+    body.h3 .leads{grid-template-columns:repeat(3,minmax(0,1fr)) 190px;gap:12px;height:310px;margin-top:8px}
+    body.h3 .lead .picture{height:96px}
+    body.h3 .lead h2{font-size:34px;line-height:1.015;height:104px;margin:1px 0 3px;letter-spacing:-.5px}
+    body.h3 .lead .detail{font-size:13px;line-height:1.3;height:51px;min-height:0;margin-bottom:2px}
+    body.h3 .lead .why{font-size:13px;line-height:1.3}
+    body.h3 .lead .why b{line-height:12px}
+    body.h3 .lead .source{position:absolute;left:0;bottom:2px;font-size:11px}
+    body.h3 .lead .callout{font-size:30px}
+    body.h3 .support{grid-template-rows:164px 164px;height:338px}
+    body.h3 .support .picture{height:55px}
+    body.h3 .support .why{font-size:13px;line-height:1.3}
+    body.h3 .support .why b{display:block;font-size:11px;line-height:12px}
+    body.h3 .support .callout{font-size:27px}
+    body.h3 .support .callout.long{font-size:24px}
+    body.h3 .story[data-id="3"] .callout{font-size:27px}
+    body.h3 .story[data-id="4"] .callout,body.h3 .story[data-id="5"] .callout{font-size:34px}
+    body.h3 .bottom{margin-top:7px}
+    body.h3 .datecheck{margin-top:5px}
+    body.h3 .footer{height:16px}
+    .stats{background:var(--navy);color:var(--paper);padding:8px 12px}
+    .stats h2{font-size:12px;line-height:17px;font-weight:800;color:var(--gold);font-family:Arial,sans-serif;margin-bottom:5px}
+    .stats .numbers{display:block;height:auto;border:0}
+    .stats .number{display:block;height:44px;border:0;border-bottom:1px solid #3F4C59;margin-bottom:3px;text-align:left}
+    .stats .number:last-child{border:0;margin-bottom:0}
+    .stats .number strong{display:block;font-family:Georgia,serif;color:var(--paper);font-size:28px;line-height:28px}
+    .stats .number span{display:block;font-size:13px;line-height:1.4;max-width:none;white-space:nowrap}
+  </style>
+<style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
+<style id="gesso-font-smoothing">html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
+</head>
+<body>
+<main class="edition">
+  <header>
+    <div class="topline"><span>FRIDAY · THE WORLD IN ONE DAY</span><span class="extent" id="extent"></span></div>
+    <h1>27 November 2026</h1>
+    <p class="dek" id="dek">US reports ship strike · Chinese shares soar · New Zealand’s coalition falls one seat short</p>
+    <div class="regions" id="regions"></div>
+    <div class="numbers">
+      <div class="number"><strong>65/130</strong><span>NZ seats<br>66 needed</span></div>
+      <div class="number"><strong>+4.2%</strong><span>CSI 300<br>Friday close</span></div>
+      <div class="number"><strong>155</strong><span>drones sent<br>at Ukraine</span></div>
+      <div class="number"><strong>16</strong><span>UN hunger<br>hotspots</span></div>
+      <div class="number"><strong>€556bn</strong><span>Germany’s<br>2027 budget</span></div>
+      <div class="number"><strong>114.81</strong><span>Malinin’s record<br>short program</span></div>
+    </div>
+    <div class="timeline"><b>FRIDAY IN UTC</b><span><b>01:00</b> NZ count</span><span><b>07:00</b> Shanghai close</span><span><b>13:21</b> skating report</span><span><b>17:43</b> AP ship report</span><span><b>18:00</b> Wall Street close</span></div>
+  </header>
+  <section class="leads" id="leads" aria-label="The three lead stories"></section>
+  <section class="support" id="support" aria-label="Eight more illustrated stories"></section>
+  <section class="bottom">
+    <div><h2 class="section-label">ALSO ON FRIDAY 27 NOVEMBER · 21 MORE DATED REPORTS</h2><div class="briefs" id="briefs"></div></div>
+    <div><h2 class="section-label" style="color:#161616">WHERE IT WAS REPORTED</h2><svg class="map" id="map" viewBox="0 0 202 112" aria-label="Locator map: pins identify illustrated stories" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  </section>
+  <div class="datecheck"><b>DATE CHECK</b><span>All 32 items happened or were first reported on Friday. Ship strike: Thursday, disclosed Friday. India’s bill: a plan, not a law.</span></div>
+  <div class="footer"><span><b>OFFICIAL</b> authority · <b>CONFIRMED</b> ≥2 outlets · <b>REPORTED</b> attributed</span><span>27 NOV 2026 · Drawn scenes, not photos</span></div>
+</main>
+<script src="stories.js"></script>
+<script src="art.js"></script>
+<script>
+  const edition = window.EDITION;
+  const impact = new URLSearchParams(location.search).get('lead') === 'impact';
+  const enhanced = (new URLSearchParams(location.search).get('layout') || 'h3') === 'h3';
+  const improved = enhanced || new URLSearchParams(location.search).get('type') === 'h1';
+  if(improved) document.body.classList.add('h1');
+  if(enhanced) {document.body.classList.add('h3');document.querySelector('h1').textContent='Friday 27 November 2026';}
+  const escapeHTML = value => String(value).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fields = new Set(edition.stories.map(s=>s.field));
+  document.querySelector('#extent').textContent = `${edition.stories.length} STORIES · ${edition.regions.length} REGIONS · ${fields.size} FIELDS · 11 DRAWN SCENES`;
+  for(const [name,color] of edition.regions){
+    const count=edition.stories.filter(s=>s.region===name).length;
+    document.querySelector('#regions').insertAdjacentHTML('beforeend',`<span class="region" style="background:${color}">${name.toUpperCase()} ${count}</span>`);
+  }
+  const primaryIds=impact?[1,4,5]:[1,2,3];
+  const illustrated=edition.stories.filter(s=>s.art);
+  const leads=primaryIds.map(id=>edition.stories.find(s=>s.id===id));
+  const remaining=illustrated.filter(s=>!primaryIds.includes(s.id));
+  const displayCallout = {1:'DISABLED',2:'+4.2%',3:enhanced?'65/130':'65 / 130',4:enhanced?'155':'155 DRONES',5:enhanced?'16':'16 HOTSPOTS',6:'GUILTY',7:'€556bn',8:'UPHELD',9:'⅓ OF SEATS',10:'114.81',11:'PROTEST'};
+  function card(story,lead){
+    const long = displayCallout[story.id].length>8?' long':'';
+    return `<article class="story ${lead?'lead':'minor'}" data-id="${story.id}">
+      <div class="picture">${drawScene(story)}<span class="serial">${story.id}</span><strong class="callout${long}">${displayCallout[story.id]}</strong></div>
+      <div class="metadata"><span>${story.place}</span><span class="state ${story.state}">${story.state}</span></div>
+      <h2>${escapeHTML(lead&&enhanced?story.shortHeadline:story.headline)}</h2>
+      ${lead?`<p class="detail">${escapeHTML((enhanced&&story.compactDetail)||story.detail||story.dateBasis)}</p>`:''}
+      <p class="why"><b>WHY IT MATTERS</b>${escapeHTML(enhanced?story.compactWhy:story.why)}</p>
+      <p class="source">${escapeHTML(story.source)}</p>
+    </article>`;
+  }
+  document.querySelector('#leads').innerHTML=leads.map(s=>card(s,true)).join('');
+  document.querySelector('#support').innerHTML=remaining.map(s=>card(s,false)).join('');
+  if(enhanced){
+    const stats=document.createElement('aside');stats.className='stats';stats.innerHTML='<h2>THE DAY IN NUMBERS</h2>';
+    const numbers=document.querySelector('.numbers');
+    numbers.querySelectorAll('br').forEach(br=>br.replaceWith(' · '));
+    const captions=['NZ coalition · 66 needed','CSI 300, Friday close','drones sent at Ukraine','UN hunger hotspots','2027 German spending','short-program record'];
+    numbers.querySelectorAll('.number span').forEach((span,i)=>span.textContent=captions[i]);
+    stats.append(numbers);document.querySelector('#leads').append(stats);
+  }
+  const sourceShort={'GOV.UK':'DWP','UN · Reuters':'UN','Al Jazeera':'AJ'};
+  document.querySelector('#briefs').innerHTML=edition.stories.filter(s=>!s.art).map(s=>`<div class="brief" data-id="${s.id}"><span class="brief-number">${s.id}</span><span class="brief-text"><b>${s.place}</b> ${escapeHTML(improved?s.short:s.brief)}${improved?`<span class="brief-source">${sourceShort[s.source]||s.source}</span>`:''}</span></div>`).join('');
+  if(impact) document.querySelector('#dek').textContent='Shipping under fire · Ukraine’s winter skies · A widening hunger emergency';
+  const map=document.querySelector('#map');
+  map.innerHTML=`<g fill="#C6D0BD" stroke="#A6B3A0" stroke-width=".5"><path d="M9 15L30 7 59 12 71 25 61 37 49 40 44 53 31 49 27 36 15 33Z M46 52L61 56 70 73 64 95 56 102 53 83 46 66Z M85 17L102 12 117 17 123 25 144 17 171 17 194 33 185 48 162 48 157 61 144 60 133 46 119 39 108 36 106 28 93 30Z M103 38L119 42 128 57 119 77 109 86 99 66 95 48Z M158 76L180 72 191 82 182 95 163 92Z M190 98L197 93 199 104 192 108Z"/></g>`;
+  const locations={1:[130,64],2:[160,17],3:[187,100],4:[126,10],5:[85,50],6:[123,89],7:[101,11],8:[53,12],9:[151,64],10:[189,36],11:[28,59]};
+  illustrated.forEach(s=>{
+    const x=(s.lon+180)/360*190+6,y=(80-s.lat)/170*100+3,[lx,ly]=locations[s.id];
+    const color=edition.regions.find(r=>r[0]===s.region)[1];
+    map.insertAdjacentHTML('beforeend',`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#5E6E6D" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="1.5" fill="${color}"/><circle cx="${lx}" cy="${ly}" r="10" fill="${color}" stroke="#F7F3EB" stroke-width="1"/><text x="${lx}" y="${ly+4.7}" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="white">${s.id}</text>`);
+  });
+  window.renderReady=true;
+</script>
+</body>
+</html>

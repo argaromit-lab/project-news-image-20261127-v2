@@ -1,0 +1,6 @@
+.makefun-kit/
+.env
+__pycache__/
+node_modules/
+out/
+*.log
